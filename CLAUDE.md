@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project rules
+
+- Do not write comments or Javadoc in code, including class-level docblocks. This overrides any global rule that asks for them.
+
 ## What this repository is
 
 Rangiffler: a travel-photo app used as the system under test in the QA.GURU Java Advanced (Playwright) course. The services are given; the lessons build the E2E test suite in `rfr-e2e`. Project documentation (READMEs) is in Russian, and each module has a detailed README of its own: read it before changing that module.
