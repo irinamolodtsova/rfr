@@ -43,5 +43,6 @@ allure {
 
 test {
     useJUnitPlatform()
+    systemProperties System.properties.findAll { it.key.toString().startsWith('rfr.') }
     jvmArgumentProviders.add({ ["-javaagent:${configurations.agent.singleFile}"] } as CommandLineArgumentProvider)
 }

@@ -4,12 +4,13 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Step;
+import io.student.rangiffler.config.TestConfig;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public final class RegisterPage {
 
-  public static final String URL = "http://localhost:9001/register";
+  public static final String URL = TestConfig.authUrl() + "/register";
 
   private final Page page;
   private final Locator usernameInput;

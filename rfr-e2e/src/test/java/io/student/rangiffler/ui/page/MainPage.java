@@ -2,11 +2,12 @@ package io.student.rangiffler.ui.page;
 
 import com.microsoft.playwright.Page;
 import io.qameta.allure.Step;
+import io.student.rangiffler.config.TestConfig;
 import io.student.rangiffler.ui.component.Header;
 
 public final class MainPage {
 
-  public static final String URL = "/my-travels";
+  public static final String URL = TestConfig.frontUrl() + "/my-travels";
 
   private final Page page;
   private final Header header;

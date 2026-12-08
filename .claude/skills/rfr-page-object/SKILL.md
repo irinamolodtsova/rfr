@@ -25,8 +25,8 @@ description: Создание и изменение Page Object и компон�
 - Класс `public final`. Наследование запрещено (ни `extends`, ни базовых страниц): общую логику выноси в компонент
   и подключай композицией.
 - Страница имеет `public static final String URL`. Это единственное поле, которое не `private final`.
-  Страницы фронтенда — путь относительно `baseUrl` из `BrowserOptions` (`"/my-travels"`, `"/people"`),
-  страницы `rfr-auth` — полный адрес (`"http://localhost:9001/register"`).
+  Адрес строится только из `io.student.rangiffler.config.TestConfig`, хосты в PO не пишутся:
+  `TestConfig.frontUrl() + "/my-travels"` для фронтенда, `TestConfig.authUrl() + "/register"` для `rfr-auth`.
 - Если прямой переход на страницу запрещён или ломает сценарий, `URL` и `open()` у неё нет.
   Пример: `LoginPage` — форма `rfr-auth` открывается только из OAuth-потока по кнопке «Login» на `LandingPage`;
   при прямом открытии `http://localhost:9001/login` после входа пользователь не вернётся во фронтенд.
@@ -82,7 +82,8 @@ PO работает только с `Page` и `Locator`. Запрещено:
 - файлы, переменные окружения и системные свойства (`Files`, `System.getenv`, `System.getProperty`);
 - генерация тестовых данных, случайные значения, логирование;
 - `Thread.sleep`, `page.waitForTimeout` и любые паузы;
-- любые другие зависимости, кроме `Page`, `Locator`, `AriaRole` и опций Playwright, `PlaywrightAssertions` и `@Step`.
+- любые другие зависимости, кроме `Page`, `Locator`, `AriaRole` и опций Playwright, `PlaywrightAssertions`, `@Step`
+  и `TestConfig` (только для `URL`).
 
 Подготовка данных, работа с API и базой — забота теста и отдельных клиентов, а не PO.
 
@@ -95,12 +96,13 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Step;
+import io.student.rangiffler.config.TestConfig;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public final class RegisterPage {
 
-  public static final String URL = "http://localhost:9001/register";
+  public static final String URL = TestConfig.authUrl() + "/register";
 
   private final Page page;
   private final Locator usernameInput;

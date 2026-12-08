@@ -4,10 +4,11 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Step;
+import io.student.rangiffler.config.TestConfig;
 
 public final class LandingPage {
 
-  public static final String URL = "/";
+  public static final String URL = TestConfig.frontUrl() + "/";
 
   private final Page page;
   private final Locator loginButton;
