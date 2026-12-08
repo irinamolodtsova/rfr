@@ -7,7 +7,8 @@ import io.student.rangiffler.ui.page.RegisterPage;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import java.util.UUID;
+import static io.student.rangiffler.utils.RandomDataUtils.randomPassword;
+import static io.student.rangiffler.utils.RandomDataUtils.randomUsername;
 
 @Tag("deep")
 @UsePlaywright
@@ -15,8 +16,8 @@ final class RegistrationTest {
 
   @Test
   void letsNewUserSignInRightAfterRegistration(Page page) {
-    String username = "lynx." + UUID.randomUUID().toString().substring(0, 11);
-    String password = UUID.randomUUID().toString().substring(0, 5) + "zR";
+    String username = randomUsername();
+    String password = randomPassword();
     LoginPage login = new RegisterPage(page)
         .open()
         .fillRegistrationForm(username, password)
