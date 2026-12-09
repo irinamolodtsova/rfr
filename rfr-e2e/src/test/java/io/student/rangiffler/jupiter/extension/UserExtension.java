@@ -6,6 +6,7 @@ import io.student.rangiffler.model.TestUser;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ParameterContext;
+import org.junit.jupiter.api.extension.ParameterResolutionException;
 import org.junit.jupiter.api.extension.ParameterResolver;
 
 import java.lang.reflect.Parameter;
@@ -32,14 +33,18 @@ public final class UserExtension implements BeforeEachCallback, ParameterResolve
 
   @Override
   public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-    return parameterContext.isAnnotated(User.class)
-        && parameterContext.getParameter().getType().isAssignableFrom(TestUser.class);
+    return parameterContext.getParameter().getType() == TestUser.class
+        && parameterContext.isAnnotated(User.class)
+        && extensionContext.getTestMethod().filter(parameterContext.getDeclaringExecutable()::equals).isPresent();
   }
 
   @Override
   public TestUser resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-    return extensionContext.getStore(NAMESPACE)
-        .get(parameterContext.getIndex(), UserFixture.class)
-        .user();
+    UserFixture fixture = extensionContext.getStore(NAMESPACE).get(parameterContext.getIndex(), UserFixture.class);
+    if (fixture == null) {
+      throw new ParameterResolutionException(String.format(
+          "No user was created for parameter %d of %s", parameterContext.getIndex(), extensionContext.getRequiredTestMethod()));
+    }
+    return fixture.user();
   }
 }

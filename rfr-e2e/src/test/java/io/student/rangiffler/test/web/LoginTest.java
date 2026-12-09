@@ -19,7 +19,9 @@ final class LoginTest {
         .open()
         .login();
     login.signIn(user.username(), user.password())
+        .checkThatMainElementsVisible()
         .header()
-        .checkThatUserIsSignedIn();
+        .goToProfile()
+        .checkThatUsernameIs(user.username());
   }
 }

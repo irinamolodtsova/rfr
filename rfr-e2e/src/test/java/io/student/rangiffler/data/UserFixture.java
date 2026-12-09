@@ -4,9 +4,7 @@ import io.student.rangiffler.data.db.Databases;
 import io.student.rangiffler.model.TestUser;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 
-import java.nio.ByteBuffer;
 import java.util.List;
-import java.util.UUID;
 
 import static io.student.rangiffler.data.db.Databases.API;
 import static io.student.rangiffler.data.db.Databases.AUTH;
@@ -27,29 +25,21 @@ public final class UserFixture implements AutoCloseable {
   }
 
   public void create() {
-    byte[] id = bytes(UUID.randomUUID());
     inTransaction(AUTH, () -> {
-      client(AUTH)
+      requireOneRow(client(AUTH)
           .sql(sql(AUTH, "create-user"))
-          .param("id", id)
           .param("username", user.username())
           .param("password", PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(user.password()))
-          .update();
+          .update(), String.format("Cannot create auth user %s", user.username()));
       client(AUTH)
           .sql(sql(AUTH, "create-authorities"))
-          .param("id", id)
-          .update();
-    });
-    inTransaction(API, () -> {
-      int inserted = client(API)
-          .sql(sql(API, "create-user"))
-          .param("id", bytes(UUID.randomUUID()))
           .param("username", user.username())
           .update();
-      if (inserted != 1) {
-        throw new IllegalStateException(String.format("Cannot create api user %s because country 'ru' is missing", user.username()));
-      }
     });
+    inTransaction(API, () -> requireOneRow(client(API)
+        .sql(sql(API, "create-user"))
+        .param("username", user.username())
+        .update(), String.format("Cannot create api user %s because country 'ru' is missing", user.username())));
   }
 
   @Override
@@ -82,10 +72,9 @@ public final class UserFixture implements AutoCloseable {
         .update());
   }
 
-  private byte[] bytes(UUID uuid) {
-    return ByteBuffer.allocate(16)
-        .putLong(uuid.getMostSignificantBits())
-        .putLong(uuid.getLeastSignificantBits())
-        .array();
+  private void requireOneRow(int inserted, String message) {
+    if (inserted != 1) {
+      throw new IllegalStateException(message);
+    }
   }
 }

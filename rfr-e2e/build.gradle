@@ -13,6 +13,7 @@ def playwrightVersion = '1.63.0'
 def springJdbcVersion = '7.0.9'
 def springSecurityVersion = '7.1.1'
 def mysqlDriverVersion = '8.0.33'
+def hikariVersion = '7.0.2'
 
 configurations {
     agent {
@@ -33,6 +34,7 @@ dependencies {
 
     testImplementation "org.springframework:spring-jdbc:$springJdbcVersion"
     testImplementation "org.springframework.security:spring-security-crypto:$springSecurityVersion"
+    testImplementation "com.zaxxer:HikariCP:$hikariVersion"
     testRuntimeOnly "mysql:mysql-connector-java:$mysqlDriverVersion"
 
     testImplementation "org.junit.jupiter:junit-jupiter"
