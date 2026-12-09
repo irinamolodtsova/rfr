@@ -1,7 +1,6 @@
 package io.student.rangiffler.data;
 
 import io.student.rangiffler.data.db.Databases;
-import io.student.rangiffler.model.TestUser;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 
 import java.util.List;

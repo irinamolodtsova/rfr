@@ -1,9 +1,9 @@
-package io.student.rangiffler.test.web;
+package io.student.rangiffler.test.auth;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.junit.UsePlaywright;
 import io.student.rangiffler.jupiter.annotation.User;
-import io.student.rangiffler.model.TestUser;
+import io.student.rangiffler.data.TestUser;
 import io.student.rangiffler.ui.page.LandingPage;
 import io.student.rangiffler.ui.page.LoginPage;
 import org.junit.jupiter.api.Tag;

@@ -1,4 +1,4 @@
-package io.student.rangiffler.model;
+package io.student.rangiffler.data;
 
 public record TestUser(String username, String password) {
 

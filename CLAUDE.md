@@ -15,7 +15,7 @@ Rangiffler: a travel-photo app used as the system under test in the QA.GURU Java
 | `rfr-auth` | Spring Authorization Server (OAuth 2.1 / OIDC), Thymeleaf login and register pages | 9001 |
 | `rfr-api` | Spring for GraphQL backend, OAuth 2.0 resource server | 8081 (`/graphql`, `/graphiql`) |
 | `rfr-gql-client` | React 19 + Vite + Apollo + MUI SPA (npm project, not part of the Gradle build) | 3001 |
-| `rfr-e2e` | JUnit 6 + Playwright Java + Allure 3 tests (currently only a placeholder test) | — |
+| `rfr-e2e` | JUnit 6 + Playwright Java + Allure 3 tests (UI tests with page objects and database fixtures) | — |
 
 Stack: Java 25 toolchain, Gradle 9.7.1 wrapper, Spring Boot 4.1.1 (Jackson 3, package `tools.jackson`), MySQL 8.4, Lombok.
 
@@ -37,8 +37,8 @@ Build and tests:
 ./gradlew build                                  # all Gradle modules
 ./gradlew :rfr-api:generateJava                  # regenerate GraphQL model from the schema (runs on compile anyway)
 ./gradlew :rfr-e2e:test                          # E2E tests (needs the whole stack running)
-./gradlew :rfr-e2e:test --tests 'io.student.rangiffler.test.fake.SimpleTest'   # one class
-./gradlew :rfr-e2e:test --tests '*SimpleTest.simpleTest'                       # one method
+./gradlew :rfr-e2e:test --tests 'io.student.rangiffler.test.auth.LoginTest'      # one class
+./gradlew :rfr-e2e:test --tests '*LoginTest.letsExistingUserSignIn'          # one method
 ./gradlew :rfr-e2e:allureReport                  # or allureServe
 ```
 
