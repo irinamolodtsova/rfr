@@ -6,10 +6,8 @@ import io.student.rangiffler.jupiter.annotation.User;
 import io.student.rangiffler.data.TestUser;
 import io.student.rangiffler.ui.page.LandingPage;
 import io.student.rangiffler.ui.page.LoginPage;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-@Tag("deep")
 @UsePlaywright
 final class LoginTest {
 

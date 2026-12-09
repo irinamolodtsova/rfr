@@ -12,6 +12,8 @@ public final class RegisterPage {
 
   public static final String URL = TestConfig.authUrl() + "/register";
 
+  private static final String REGISTRATION_SUCCEEDED = "Congratulations! You've registered!";
+
   private final Page page;
   private final Locator usernameInput;
   private final Locator passwordInput;
@@ -26,7 +28,7 @@ public final class RegisterPage {
     this.passwordInput = page.getByPlaceholder("Type your password");
     this.passwordSubmitInput = page.getByPlaceholder("Repeat your password");
     this.signUpButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Sign up"));
-    this.congratulation = page.getByText("Congratulations! You've registered!");
+    this.congratulation = page.getByText(REGISTRATION_SUCCEEDED);
     this.signInLink = page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Sign in"));
   }
 

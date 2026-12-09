@@ -14,4 +14,16 @@ public final class RandomDataUtils {
   public static String randomPassword() {
     return UUID.randomUUID().toString().substring(0, 5) + "zR";
   }
+
+  public static String randomFirstname() {
+    return "Ivan" + suffix();
+  }
+
+  public static String randomSurname() {
+    return "Petrov" + suffix();
+  }
+
+  private static String suffix() {
+    return UUID.randomUUID().toString().substring(0, 8);
+  }
 }

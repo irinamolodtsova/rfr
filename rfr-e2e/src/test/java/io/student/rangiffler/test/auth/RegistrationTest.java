@@ -6,13 +6,11 @@ import io.student.rangiffler.data.UserFixture;
 import io.student.rangiffler.data.TestUser;
 import io.student.rangiffler.ui.page.LoginPage;
 import io.student.rangiffler.ui.page.RegisterPage;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.student.rangiffler.utils.RandomDataUtils.randomPassword;
 import static io.student.rangiffler.utils.RandomDataUtils.randomUsername;
 
-@Tag("deep")
 @UsePlaywright
 final class RegistrationTest {
 
