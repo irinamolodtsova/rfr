@@ -5,12 +5,24 @@
 ## Часть 1. Свой форк и локальный запуск
 
 1. Сделайте форк [qa-guru/rfr](https://github.com/qa-guru/rfr) в свой GitHub-аккаунт и склонируйте его.
-2. Подтяните код занятия из бандла `rfr-l01.bundle` (лежит в материалах занятия) и создайте от него рабочую ветку:
+2. Получите код занятия одним из двух способов.
+
+   **Из бандла.** Подтяните код занятия из бандла `rfr-l01.bundle` (лежит в материалах занятия) и создайте от него рабочую ветку:
 
    ```bash
    git fetch ./rfr-l01.bundle v3/l01-first-e2e-live:v3/l01-first-e2e-live
    git switch -c hw/01-profile-tests v3/l01-first-e2e-live
    ```
+
+   **Вручную, без бандла.** Повторите за преподавателем все, что было написано на занятии, в ветке `hw/01-profile-tests` от `main` вашего форка. Перед началом задач ваш проект должен совпадать с состоянием на конец занятия:
+
+   - корневой `CLAUDE.md` с правилом проекта «без комментариев и Javadoc в коде» и skill `.claude/skills/rfr-page-object/SKILL.md`;
+   - `config/TestConfig` — статические методы, значение берется из `-Drfr.<ключ>`, затем из `RFR_<КЛЮЧ>`, затем из локального значения по умолчанию; Gradle передает все `-Drfr.*` в тестовую JVM; `utils/RandomDataUtils` генерирует имя `lynx.…` и пароль;
+   - Page Objects по skill: `ui/page/LandingPage`, `LoginPage` (без `URL` и `open()`: вход только с кнопки «Login»), `RegisterPage`, `MainPage`, `ProfilePage` и компонент `ui/component/Header`;
+   - `@User TestUser` в параметре теста: `jupiter/extension/UserExtension` в `beforeEach` создает `data/UserFixture` и кладет его в Store, Store сам вызывает `close()` после теста; `UserFixture` создает пользователя в `rangiffler-auth` (пароль `{bcrypt}`, права `read` и `write`) и в `rangiffler-api` и удаляет его из обеих баз, даже если одна из них упала; `data/db/Databases` (пулы HikariCP) и `data/db/Jdbc`, SQL — в `src/test/resources/sql/auth` и `sql/api`;
+   - тесты `test/auth/RegistrationTest` и `test/auth/LoginTest`.
+
+   Если что-то не сходится, сверьтесь с бандлом или записью занятия, иначе задачи могут не лечь на ваш код.
 
 3. Проверьте окружение: JDK 25, Node.js 22+, Docker.
 4. Поднимите стенд. **Не запускайте `localenv.sh`**: он останавливает и удаляет все Docker-контейнеры на машине.
