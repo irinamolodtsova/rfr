@@ -9,7 +9,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 public final class LoginPage {
 
-  private static final String BAD_CREDENTIALS = "Bad credentials";
+  private static final String BAD_CREDENTIALS = "Неверные учетные данные пользователя";
 
   private final Page page;
   private final Locator usernameInput;
