@@ -4,12 +4,30 @@
     "deny": [
       "Bash(rm)",
       "Bash(rm *)",
+      "Bash(/bin/rm)",
+      "Bash(/bin/rm *)",
+      "Bash(/usr/bin/rm)",
+      "Bash(/usr/bin/rm *)",
+      "Bash(find * -delete)",
+      "Bash(find * -delete *)",
+      "Bash(find * -delete*)",
+      "Bash(find * -exec rm *)",
       "Bash(rtk proxy rm *)",
       "Bash(git push)",
       "Bash(git push *)",
+      "Bash(git -C * push)",
+      "Bash(git -C * push *)",
+      "Bash(git -c * push)",
+      "Bash(git -c * push *)",
+      "Bash(git --git-dir * push)",
+      "Bash(git --git-dir * push *)",
+      "Bash(git --work-tree * push)",
+      "Bash(git --work-tree * push *)",
       "Bash(rtk git push)",
       "Bash(rtk git push *)",
-      "Bash(rtk proxy git push *)"
+      "Bash(rtk proxy git push *)",
+      "Bash(rtk proxy git -C * push)",
+      "Bash(rtk proxy git -C * push *)"
     ],
     "allow": [
       "Bash(docker compose up -d --wait)",
@@ -25,6 +43,7 @@
       "Bash(../gradlew bootRun)",
       "Bash(./gradlew :rfr-api:generateJava)",
       "Bash(./gradlew e2e)",
+      "Bash(./gradlew e2eReport)",
       "Bash(./gradlew :rfr-e2e:test)",
       "Bash(./gradlew :rfr-e2e:test *)",
       "Bash(./gradlew :rfr-e2e:allureReport)",
@@ -48,6 +67,12 @@
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/compile-java.sh",
             "timeout": 300,
             "statusMessage": "Compiling Java module..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/compile-typescript.sh",
+            "timeout": 300,
+            "statusMessage": "Checking TypeScript..."
           }
         ]
       }
