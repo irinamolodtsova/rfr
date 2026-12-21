@@ -14,7 +14,7 @@ Rangiffler — приложение для фотографий из путеш�
 |---|---|---|---|
 | `rfr-auth` | Spring Authorization Server (OAuth 2.1 / OIDC), страницы входа и регистрации на Thymeleaf | 9001 | [README](rfr-auth/README.md), [CLAUDE.md](rfr-auth/CLAUDE.md) |
 | `rfr-api` | Бэкенд на Spring for GraphQL, OAuth 2.0 Resource Server | 8081 (`/graphql`, `/graphiql`) | [README](rfr-api/README.md), [CLAUDE.md](rfr-api/CLAUDE.md) |
-| `rfr-gql-client` | SPA на React 19 + Vite + Apollo + MUI (npm-проект, не входит в сборку Gradle) | 3001 | [README](rfr-gql-client/README.md) |
+| `rfr-gql-client` | SPA на React 19 + Vite + Apollo + MUI (npm-проект, не входит в сборку Gradle) | 3001 | [README](rfr-gql-client/README.md), [CLAUDE.md](rfr-gql-client/CLAUDE.md) |
 | `rfr-e2e` | Тесты на JUnit 6 + Playwright Java + Allure 3 (UI-тесты с Page Object и фикстурами в БД) | — | [CLAUDE.md](rfr-e2e/CLAUDE.md) |
 
 Стек: toolchain Java 25, Gradle 9.7.1 (wrapper), Spring Boot 4.1.1 (Jackson 3, пакет `tools.jackson`), MySQL 8.4, Lombok.
@@ -32,7 +32,7 @@ cd rfr-gql-client && npm i && npm run dev   # 3001
 bash ports.sh                       # kill -9 всего, что слушает 9001, 8081, 3001
 ```
 
-Сборка всех модулей Gradle: `./gradlew build`. Все E2E-тесты против запущенного стенда: `./gradlew e2e` (всегда перезапускает тесты, `--rerun-tasks` не нужен). Команды отдельных модулей описаны в их документации.
+Сборка всех модулей Gradle: `./gradlew build`. Все E2E-тесты против запущенного стенда: `./gradlew e2e` (всегда перезапускает тесты, `--rerun-tasks` не нужен); `./gradlew e2eReport` дополнительно строит отчёт Allure даже при падении тестов.
 
 ## Архитектура
 
