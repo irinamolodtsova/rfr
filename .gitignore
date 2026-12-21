@@ -34,4 +34,9 @@ Thumbs.db
 
 # Local agent notes
 AGENTS.md
-docs/
+docs/*
+!docs/lessons/
+docs/lessons/bundle/
+
+# Playwright MCP snapshots and logs
+.playwright-mcp/
